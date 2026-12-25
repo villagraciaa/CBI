@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certified-binary-intervals"
+version = "1.1.0"
+description = "Pure-Python certified real, complex, interval and validated numerical computing"
+readme = "README.md"
+keywords = ["interval arithmetic", "validated numerics", "certified numerics", "exact arithmetic"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Al Rey Villagracia"}]
+
+[project.urls]
+Repository = "https://github.com/villagraciaa/CBI"
+
+[tool.setuptools.packages.find]
+include = ["certified_intervals*"]
+
+[tool.setuptools.package-data]
+certified_intervals = ["api_contract.json", "numerical_freeze_0_99.json", "numerical_freeze_1_0rc2.json", "numerical_freeze_1_0.json", "rc_contract.json", "gpu/*.cu", "native/*.cpp"]
