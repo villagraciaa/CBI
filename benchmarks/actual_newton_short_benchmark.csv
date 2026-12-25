@@ -1,0 +1,2 @@
+geometry,truncate,bits,base_peak_bytes,work_peak_bytes,memory_reduction,base_ms,work_ms,speedup
+512x512,511,130,218900,187516,0.14337140246687985,14.579768,8.325571,1.7512033709159407
