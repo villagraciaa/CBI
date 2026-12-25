@@ -1,0 +1,4 @@
+validation,count,result
+point_exact_fraction,200,PASS
+interval_boxes,80,PASS
+sampled_exact_quotients,960,PASS
