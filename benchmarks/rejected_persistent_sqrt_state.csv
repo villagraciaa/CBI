@@ -1,5 +1,0 @@
-n,old_ms,persistent_ms,speedup,old_width,persistent_width,width_ratio,persistent_contains_old,old_contains_persistent,identity_ok
-128,11.661685,7.830741,1.4892,266,266,1.000000,True,True,True
-256,22.619288,23.661458,0.9560,597,597,1.000000,True,True,True
-512,46.614848,74.607939,0.6248,1495,1495,1.000000,True,True,True
-1024,128.295137,186.691306,0.6872,4761,4761,1.000000,True,True,True
