@@ -1,5 +1,7 @@
 # Certified Binary Intervals (CBI)
 
+**Certified Arithmetic and High-Performance Validated Scientific Computing**
+
 **Version 1.1.0 | Python 3.10+ | MIT License**
 
 CBI is a Python library for exact arithmetic, rigorous interval and ball arithmetic, and validated scientific computing, with optional native, GPU and distributed acceleration.
