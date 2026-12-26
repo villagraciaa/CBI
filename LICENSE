@@ -1,21 +1,15 @@
-MIT License
+# Academic and Noncommercial Research License 1.0
 
-Copyright (c) 2026 Al Rey Villagracia
+Copyright (c) 2026 Al Rey Villagracia.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+For material owned by the copyright holder and expressly released under this license, permission is granted, without fee, to use, reproduce, modify and redistribute the material solely for noncommercial research, education and other noncommercial purposes, subject to the following conditions.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Noncommercial means not primarily intended for or directed toward commercial advantage or monetary compensation. Corporate research and development, paid consulting, commercial product or service development, and commercial deployment require a separate written commercial license. Industry-sponsored research should be referred to the copyright holder for a determination before use.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Redistributions must retain this notice, identify modifications and apply these terms to covered material. Scientific publications should cite the applicable software release. No trademark rights or patent license is expressly granted. Commercial permission and any fees must be agreed in writing with the copyright holder through the repository's contact channel.
+
+This license does not restrict rights previously granted under other licenses, statutory exceptions, or rights in third-party material separately licensed by its owners. Third-party notices and licenses remain applicable.
+
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+Effective for CBI 1.1.1 and subsequent releases expressly adopting these terms. Earlier MIT releases retain their original permissions.
