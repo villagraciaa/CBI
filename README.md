@@ -1,19 +1,78 @@
-# Certified Binary Intervals 1.1.0
+# Certified Binary Intervals (CBI)
 
-Python package for exact and interval numerical computing. This distribution is a release-preparation build derived from the frozen DEV152 R11 source. The release version and API manifest are updated, and historical release checks distinguish current version metadata from the immutable 1.0.0 contract. No numerical kernel, CUDA kernel, MPI algorithm or precision/tolerance setting is changed. The source retains opt-in `_dev` APIs and their existing certification semantics; a successful test is not a proof of correctness for arbitrary inputs.
+**Version 1.1.0 | Python 3.10+ | MIT License**
 
-## Install
+CBI is a Python library for exact arithmetic, rigorous interval and ball arithmetic, and validated scientific computing. It combines a dependency-free CPU core with optional native, GPU and distributed numerical backends.
+
+## Capabilities
+
+- Fixed-point and dyadic intervals, real and complex balls, and outward-rounded enclosures.
+- Polynomial arithmetic, real and complex root isolation, and validated root finding.
+- Matrix arithmetic, linear and nonlinear solvers, and spectral enclosures.
+- Power series, automatic differentiation, validated integration and interval Newton methods.
+- Exact convolution, number-theoretic transforms, FFT and special functions.
+- Optional C++/CUDA acceleration and MPI-based distributed computation.
+
+Experimental APIs marked `_dev` are opt-in and retain their individual certification limitations.
+
+## Installation
+
+Install from the source repository:
 
 ```sh
-python -m pip install certified_binary_intervals-1.1.0-py3-none-any.whl
+python -m pip install git+https://github.com/villagraciaa/CBI.git
 ```
 
-CPU core is dependency-free. Optional numerical and distributed backends require their own dependencies (e.g. NumPy/SciPy, mpi4py and a compatible MPI runtime, CuPy and a compatible CUDA driver/toolkit). The wheel contains runtime-compiled CUDA/C++ sources; it does not bundle CUDA, a GPU driver, MPI or a C++ compiler. Select dependency versions compatible with your platform.
+Alternatively, build a wheel locally:
 
-## Provenance and certification scope
+```sh
+git clone https://github.com/villagraciaa/CBI.git
+cd CBI
+python -m pip install build
+python -m build --wheel
+python -m pip install dist/certified_binary_intervals-1.1.0-py3-none-any.whl
+```
 
-DEV152 R11: 132/132 GPU and 153/153 MPI+GPU test receipts on a single Tesla T4 with host-staged single-host MPI. Those receipts identify DEV152, not a fresh hardware campaign for this renamed distribution. The 1.0.0 runtime certification records are historical and do not establish the full 1.1.0 Python/platform matrix. Multi-GPU, multi-node GPU and GPUDirect are not certified. See the accompanying release audit for current CPU/MPI results and outstanding publication gates. MIT license metadata is inherited; copyright/license notice must be confirmed before public redistribution. No PyPI upload is implied.
+The CPU core has no mandatory third-party runtime dependencies. Optional backends require compatible NumPy/SciPy, mpi4py and MPI, or CuPy and CUDA as applicable. Runtime-compiled C++ and CUDA sources are included; compilers, drivers and MPI runtimes are not bundled.
 
+## Quick start
 
-## License and citation
-MIT License. Copyright (c) 2026 Al Rey Villagracia. See LICENSE and CITATION.cff. DOI pending Zenodo publication.
+```python
+from certified_intervals import Interval, Ball, DyadicInterval, ComplexBall
+from certified_intervals import pi_interval, e_interval
+```
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `certified_intervals/` | Library implementation and numerical contracts |
+| `certified_intervals/native/` | Native C++ sources |
+| `certified_intervals/gpu/` | CUDA sources |
+| `tests/` | Public regression tests |
+| `tools/` | Build, API and runtime verification utilities |
+| `.github/workflows/` | CPU regression and publication workflows |
+| `pyproject.toml` | Package metadata and build configuration |
+
+Historical development tests and benchmark artifacts were removed from the public source tree. The preceding snapshot remains available in [Git history](https://github.com/villagraciaa/CBI/commit/c3a38b831e657d8a99b5d1c4f87663be90d9b625).
+
+## Testing
+
+```sh
+python -m pip install pytest numpy scipy
+python -m pytest tests -q -rs
+```
+
+## Numerical certification and limitations
+
+Version 1.1.0 is derived from frozen DEV152 R11. Historical hardware receipts report 132/132 GPU and 153/153 MPI+GPU tests on a single Tesla T4 with host-staged single-host MPI. These are DEV152 results, not a fresh certification of the cleaned 1.1.0 repository.
+
+Multi-GPU, multi-node GPU and GPUDirect are not certified. Historical 1.0.0 runtime records do not establish the full 1.1.0 Python/platform matrix. Passing regression tests does not prove correctness for arbitrary inputs. Post-cleanup regression qualification and publication remain pending.
+
+See [certification contract](CERTIFICATION.md), [certification report](CERTIFICATION_REPORT.md), [numerical freeze report](NUMERICAL_FREEZE_REPORT.md), [runtime matrix](PYTHON_RUNTIME_MATRIX.md) and [performance notes](PERFORMANCE.md) for historical scope and limitations.
+
+## Citation and license
+
+Please cite CBI using [CITATION.cff](CITATION.cff).
+
+MIT License. Copyright (c) 2026 Al Rey Villagracia. See [LICENSE](LICENSE). DOI and PyPI publication are not asserted here.
