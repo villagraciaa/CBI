@@ -1,0 +1,49 @@
+{
+  "compatibility_delta": {
+    "module": "production_roots.py",
+    "purpose": "CPython 3.10 fallback for missing math.exp2",
+    "python_3_10_behavior": "fallback computes 2.0 ** x",
+    "python_ge_3_11_behavior": "unchanged: imports math.exp2",
+    "scope": "heuristic Newton-polygon starting radius only; certified inclusion remains downstream"
+  },
+  "compatibility_delta_authorized": true,
+  "contract_version": 1,
+  "final_release_blocked_until_runtime_matrix": false,
+  "hardening_baseline": "0.99.0",
+  "intended_requires_python": ">=3.10",
+  "numerical_baseline": "0.29.0",
+  "numerical_changes_allowed": false,
+  "parent_release": "1.0.0rc2",
+  "pending_runtime_minors": [],
+  "release": "1.0.0",
+  "release_line": "1.0",
+  "runtime_certified": [
+    {
+      "implementation": "CPython",
+      "version": "3.10.22"
+    },
+    {
+      "implementation": "CPython",
+      "version": "3.11.18"
+    },
+    {
+      "implementation": "CPython",
+      "version": "3.12.16"
+    },
+    {
+      "implementation": "CPython",
+      "version": "3.13.5"
+    },
+    {
+      "implementation": "CPython",
+      "version": "3.14.10"
+    }
+  ],
+  "runtime_matrix_evidence": {
+    "full_total_per_runtime": 2534547,
+    "pytest_per_runtime": 238,
+    "stage": 35,
+    "standard_total_per_runtime": 490151,
+    "summary_sha256": "70bb85b49ec2e1f076cc39f8b70824e8327a45a2dda8cbeae5f15702452e55ce"
+  }
+}
