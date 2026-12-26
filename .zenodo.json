@@ -2,7 +2,8 @@
   "title": "Certified Binary Intervals (CBI) v1.1.0",
   "creators": [
     {
-      "name": "Villagracia, Al Rey"
+      "name": "Villagracia, Al Rey",
+      "orcid": "0000-0002-9598-0069"
     }
   ],
   "description": "Certified Binary Intervals (CBI) is a Python library for exact arithmetic, rigorous interval and ball arithmetic, and high-performance validated scientific computing, with optional C++, CUDA, GPU and MPI acceleration.",
