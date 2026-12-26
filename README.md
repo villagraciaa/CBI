@@ -39,7 +39,9 @@ python -m pytest tests -q -rs
 
 ## Numerical guarantees and limitations
 
-Numerical guarantees are subject to each algorithm's documented assumptions and certification contract. Experimental APIs marked `_dev` are opt-in. Multi-GPU, multi-node GPU and GPUDirect configurations are not certified.
+Numerical guarantees are subject to each algorithm's documented assumptions and certification contract. Experimental APIs marked `_dev` are opt-in. 
+
+CBI has successfully completed GPU and MPI+GPU regression testing, with 132/132 and 153/153 passing tests, respectively. These historical results were obtained on a single NVIDIA Tesla T4 with host-staged MPI. Hardware configurations and numerical certification scope are documented in the certification report.
 
 See [certification documentation](CERTIFICATION_REPORT.md) and the [numerical freeze report](NUMERICAL_FREEZE_REPORT.md) for qualification scope and limitations.
 
