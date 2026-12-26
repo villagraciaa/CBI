@@ -21,6 +21,7 @@ authors = [{name = "Al Rey Villagracia"}]
 
 [project.urls]
 Repository = "https://github.com/villagraciaa/CBI"
+Zenodo = "https://doi.org/10.5281/zenodo.25645459"
 
 [tool.setuptools.packages.find]
 include = ["certified_intervals*"]
