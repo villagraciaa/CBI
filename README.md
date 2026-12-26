@@ -51,6 +51,6 @@ See [certification documentation](CERTIFICATION_REPORT.md) and the [numerical fr
 
 See [CITATION.cff](CITATION.cff) for citation information.
 
-CBI is distributed under the [Academic and Noncommercial Research License 1.0](LICENSE). Academic research, education and other noncommercial use are permitted under its terms. Commercial use requires a separate written license. Copies previously distributed under MIT retain their original permissions. The DOI for the revised release is pending.
+CBI is distributed under the [Academic and Noncommercial Research License 1.0](LICENSE). Academic research, education and other noncommercial use are permitted under its terms. Commercial use requires a separate written license. The DOI for the revised release is pending.
 
 Copyright (c) 2026 Al Rey Villagracia.
