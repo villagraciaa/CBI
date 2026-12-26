@@ -3,8 +3,8 @@ Host watch mutation and first-UIP remain authoritative. Missing/stale proposals
 fall back to exact CPU masks. GPU source path is not runtime certified.
 """
 from .combinatorial_dev import CNFDEV,_nat,_guard,_CAP
-from .stage71_acceleration_dev import _solve_watched_cdcl
-from .stage71_proof_search_dev import verify_cdcl_dev
+from .acceleration_dev import _solve_watched_cdcl
+from .proof_search_dev import verify_cdcl_dev
 
 
 def _array_watch_proposer(xp,tile):

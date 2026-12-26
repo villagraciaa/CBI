@@ -8,7 +8,7 @@ from hashlib import sha256
 from .advanced_quantum_dev import _collective
 from .disk_sharded_model_dev import _header
 from .paged_search_dev import RankOwnedModelDEV
-from .stage71_graph_transpose_dev import _symmetric_pair, _RESERVE
+from .graph_transpose_dev import _symmetric_pair, _RESERVE
 
 
 class RankLocalModelDEV(RankOwnedModelDEV):

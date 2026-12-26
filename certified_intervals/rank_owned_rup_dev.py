@@ -8,8 +8,8 @@ from tempfile import NamedTemporaryFile
 import os, struct
 from .combinatorial_dev import CNFDEV, _nat, _guard, _CAP
 from .advanced_quantum_dev import _collective, _same
-from .stage71_persistent_dev import _identity
-from .stage71_acceleration_dev import _prefix_cnf
+from .persistent_dev import _identity
+from .acceleration_dev import _prefix_cnf
 
 _MAGIC=b'CBIRUP83'
 _HEADER=struct.Struct('<8s32sIIIIQ')

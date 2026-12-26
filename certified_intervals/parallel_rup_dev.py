@@ -6,7 +6,7 @@ from itertools import islice
 from hashlib import sha256
 from importlib import resources
 from .combinatorial_dev import CNFDEV,_nat,_guard,_CAP,verify_sat_assignment_dev
-from .stage71_proof_search_dev import CDCLDEVResult
+from .proof_search_dev import CDCLDEVResult
 from .advanced_quantum_dev import _collective,_same
 
 

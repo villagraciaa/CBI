@@ -20,6 +20,7 @@ license-files = ["LICENSE"]
 authors = [{name = "Al Rey Villagracia"}]
 
 [project.urls]
+"Author ORCID" = "https://orcid.org/0000-0002-9598-0069"
 Repository = "https://github.com/villagraciaa/CBI"
 
 [tool.setuptools.packages.find]

@@ -281,54 +281,54 @@ from .paged_search_dev import RankOwnedModelDEV, TiledSATScanDEV, PagedShardedAs
 
 from .paged_graph_dev import RootValidatedRankOwnedModelDEV, TiledGraphColorDEV, TiledGraphPagedSearchDEV
 
-from .stage71_consolidated_dev import (BipartiteMatchingDEVResult, bipartite_matching_dev, verify_bipartite_matching_dev, write_graph_exchange_dev, read_graph_exchange_dev, conditional_entropy_counts_dev, transfer_entropy_counts_dev, lz78_phrase_count_dev, HotFrontierPagedSearchDEV, DistributedSubsetReachDEVResult, distributed_subset_reach_dev, verify_distributed_subset_reach_dev, distributed_interval_dot_dev, shannon_entropy_counts_dev, kl_divergence_counts_dev, mutual_information_counts_dev, renyi2_entropy_counts_dev, markov_entropy_rate_counts_dev, block_entropy_dev)
+from .consolidated_dev import (BipartiteMatchingDEVResult, bipartite_matching_dev, verify_bipartite_matching_dev, write_graph_exchange_dev, read_graph_exchange_dev, conditional_entropy_counts_dev, transfer_entropy_counts_dev, lz78_phrase_count_dev, HotFrontierPagedSearchDEV, DistributedSubsetReachDEVResult, distributed_subset_reach_dev, verify_distributed_subset_reach_dev, distributed_interval_dot_dev, shannon_entropy_counts_dev, kl_divergence_counts_dev, mutual_information_counts_dev, renyi2_entropy_counts_dev, markov_entropy_rate_counts_dev, block_entropy_dev)
 
-from .stage71_optimization_dev import (AssignmentDEVResult, exact_assignment_dev, verify_assignment_dev, MinCostFlowDEVResult, exact_min_cost_flow_dev, verify_min_cost_flow_dev, KnapsackDEVResult, exact_knapsack_dev, verify_knapsack_dev, HamiltonianTourDEVResult, exact_hamiltonian_tour_dev, verify_hamiltonian_tour_dev, finite_domain_cnf_dev, renyi_integer_entropy_counts_dev, permutation_entropy_dev, distributed_bipartite_matching_dev, verify_distributed_bipartite_matching_dev, verify_distributed_assignment_dev, SetCoverDEVResult, exact_set_cover_dev, verify_set_cover_dev, sample_entropy_dev)
+from .optimization_dev import (AssignmentDEVResult, exact_assignment_dev, verify_assignment_dev, MinCostFlowDEVResult, exact_min_cost_flow_dev, verify_min_cost_flow_dev, KnapsackDEVResult, exact_knapsack_dev, verify_knapsack_dev, HamiltonianTourDEVResult, exact_hamiltonian_tour_dev, verify_hamiltonian_tour_dev, finite_domain_cnf_dev, renyi_integer_entropy_counts_dev, permutation_entropy_dev, distributed_bipartite_matching_dev, verify_distributed_bipartite_matching_dev, verify_distributed_assignment_dev, SetCoverDEVResult, exact_set_cover_dev, verify_set_cover_dev, sample_entropy_dev)
 
-from .stage71_proof_search_dev import DistributedMinCostFlowDEVResult, distributed_min_cost_flow_dev, GraphColoringDEVResult, exact_graph_coloring_dev, verify_exact_graph_coloring_dev, verify_distributed_min_cost_flow_dev, flow_infeasibility_cut_dev, min_degree_elimination_dev, CDCLDEVResult, solve_cdcl_dev, verify_cdcl_dev, distributed_assignment_dev, verify_flow_infeasible_cut_dev, verify_elimination_width_dev
+from .proof_search_dev import DistributedMinCostFlowDEVResult, distributed_min_cost_flow_dev, GraphColoringDEVResult, exact_graph_coloring_dev, verify_exact_graph_coloring_dev, verify_distributed_min_cost_flow_dev, flow_infeasibility_cut_dev, min_degree_elimination_dev, CDCLDEVResult, solve_cdcl_dev, verify_cdcl_dev, distributed_assignment_dev, verify_flow_infeasible_cut_dev, verify_elimination_width_dev
 
-from .stage71_acceleration_dev import solve_watched_cdcl_dev, distributed_knapsack_dev, TreewidthDEVResult, exact_treewidth_dev, verify_exact_treewidth_dev, DyadicBoxCountDEVResult, dyadic_box_count_dev
+from .acceleration_dev import solve_watched_cdcl_dev, distributed_knapsack_dev, TreewidthDEVResult, exact_treewidth_dev, verify_exact_treewidth_dev, DyadicBoxCountDEVResult, dyadic_box_count_dev
 
-from .stage71_acceleration_dev import distributed_flow_infeasibility_cut_dev, verify_distributed_flow_infeasibility_cut_dev, PrefixCDCLDEVResult, distributed_prefix_cdcl_dev, verify_prefix_cdcl_dev
+from .acceleration_dev import distributed_flow_infeasibility_cut_dev, verify_distributed_flow_infeasibility_cut_dev, PrefixCDCLDEVResult, distributed_prefix_cdcl_dev, verify_prefix_cdcl_dev
 
-from .stage71_persistent_dev import PersistentPrefixCDCLDEVResult, persistent_prefix_cdcl_dev, verify_persistent_prefix_cdcl_dev, distributed_hamiltonian_tour_dev, gpu_knapsack_dev, parameterized_vertex_cover_dev, verify_parameterized_vertex_cover_dev
+from .persistent_dev import PersistentPrefixCDCLDEVResult, persistent_prefix_cdcl_dev, verify_persistent_prefix_cdcl_dev, distributed_hamiltonian_tour_dev, gpu_knapsack_dev, parameterized_vertex_cover_dev, verify_parameterized_vertex_cover_dev
 
-from .stage71_persistent_dev import gpu_hamiltonian_tour_dev, solve_gpu_cdcl_dev, verify_gpu_cdcl_dev
+from .persistent_dev import gpu_hamiltonian_tour_dev, solve_gpu_cdcl_dev, verify_gpu_cdcl_dev
 
-from .stage71_multiscale_dev import MarkovMixingBoundDEVResult, markov_mixing_bound_dev, markov_lumpability_dev, CorrelationDimensionDEVResult, dyadic_correlation_dimension_dev, write_graph_matrix_market_dev, read_graph_matrix_market_dev
+from .multiscale_dev import MarkovMixingBoundDEVResult, markov_mixing_bound_dev, markov_lumpability_dev, CorrelationDimensionDEVResult, dyadic_correlation_dimension_dev, write_graph_matrix_market_dev, read_graph_matrix_market_dev
 
-from .stage71_recovery_dev import collect_prefix_lemmas_dev, resumable_prefix_cdcl_dev, decomposed_treewidth_dev, verify_decomposed_treewidth_dev
-from .stage71_hybrid_extensions_dev import hybrid_knapsack_dev, distributed_correlation_dimension_dev, ConservativeHeatStepDEVResult, conservative_heat_step_dev
+from .recovery_dev import collect_prefix_lemmas_dev, resumable_prefix_cdcl_dev, decomposed_treewidth_dev, verify_decomposed_treewidth_dev
+from .hybrid_extensions_dev import hybrid_knapsack_dev, distributed_correlation_dimension_dev, ConservativeHeatStepDEVResult, conservative_heat_step_dev
 
 from .parallel_rup_dev import parallel_rup_verify_dev
 
 from .external_graph_dev import graph_from_edges_external_dev, TemporalReachabilityDEVResult, temporal_reachability_dev
 
-from .stage71_final_extensions_dev import hybrid_hamiltonian_tour_dev, ReducedTreewidthDEVResult, reduced_treewidth_dev, verify_reduced_treewidth_dev, temporal_contact_closure_dev, HypergraphClosureDEVResult, directed_hypergraph_closure_dev, implicit_heat_step_dev, hybrid_wide_knapsack_dev, distributed_shannon_counts_dev
+from .final_extensions_dev import hybrid_hamiltonian_tour_dev, ReducedTreewidthDEVResult, reduced_treewidth_dev, verify_reduced_treewidth_dev, temporal_contact_closure_dev, HypergraphClosureDEVResult, directed_hypergraph_closure_dev, implicit_heat_step_dev, hybrid_wide_knapsack_dev, distributed_shannon_counts_dev
 
-from .stage71_network_dynamics_dev import WeightedHypergraphDEVResult, weighted_hypergraph_shortest_dev, verify_weighted_hypergraph_shortest_dev, multilayer_shortest_dev, verify_multilayer_shortest_dev, CTMCUniformizationDEVResult, ctmc_uniformization_dev, GraphHeatDEVResult, graph_implicit_heat_dev
+from .network_dynamics_dev import WeightedHypergraphDEVResult, weighted_hypergraph_shortest_dev, verify_weighted_hypergraph_shortest_dev, multilayer_shortest_dev, verify_multilayer_shortest_dev, CTMCUniformizationDEVResult, ctmc_uniformization_dev, GraphHeatDEVResult, graph_implicit_heat_dev
 from .streamed_rup_dev import verify_streamed_prefix_cdcl_dev
 
 from .trail_cdcl_dev import async_trail_prefix_cdcl_dev, CDCLTrailCheckpointDEV, TrailCDCLDEVResult, resume_trail_cdcl_dev, write_cdcl_trail_checkpoint_dev, read_cdcl_trail_checkpoint_dev
 
-from .stage71_sparse_dynamics_dev import FullStokesSegmentDEVResult, full_stokes_segment_dev, DistributedSparseCTMCDEVResult, distributed_sparse_ctmc_dev, SparseCTMCDEVResult, sparse_ctmc_uniformization_dev, DynamicConnectivityDEVResult, offline_dynamic_connectivity_dev, distributed_dyadic_box_count_dev, NonlinearHeatDEVResult, nonlinear_radiative_heat_step_dev, EntropyConfidenceDEVResult, iid_entropy_confidence_dev
+from .sparse_dynamics_dev import FullStokesSegmentDEVResult, full_stokes_segment_dev, DistributedSparseCTMCDEVResult, distributed_sparse_ctmc_dev, SparseCTMCDEVResult, sparse_ctmc_uniformization_dev, DynamicConnectivityDEVResult, offline_dynamic_connectivity_dev, distributed_dyadic_box_count_dev, NonlinearHeatDEVResult, nonlinear_radiative_heat_step_dev, EntropyConfidenceDEVResult, iid_entropy_confidence_dev
 
-from .stage71_adaptive_physics_dev import ImplicitHeatResidualDEVResult, certify_implicit_radiative_heat_candidate_dev, DistributedSplitCTMCDEVResult, distributed_split_sparse_ctmc_dev, OnlineConnectivityDEV, SplitCTMCDEVResult, split_sparse_ctmc_dev, ImplicitRadiativeHeatDEVResult, implicit_radiative_heat_dev, affine_stokes_segment_dev, MarkovEntropyConfidenceDEVResult, stationary_markov_entropy_confidence_dev
+from .adaptive_physics_dev import ImplicitHeatResidualDEVResult, certify_implicit_radiative_heat_candidate_dev, DistributedSplitCTMCDEVResult, distributed_split_sparse_ctmc_dev, OnlineConnectivityDEV, SplitCTMCDEVResult, split_sparse_ctmc_dev, ImplicitRadiativeHeatDEVResult, implicit_radiative_heat_dev, affine_stokes_segment_dev, MarkovEntropyConfidenceDEVResult, stationary_markov_entropy_confidence_dev
 
-from .stage71_distributed_hypergraph_dev import distributed_weighted_hypergraph_shortest_dev, verify_distributed_weighted_hypergraph_dev
+from .distributed_hypergraph_dev import distributed_weighted_hypergraph_shortest_dev, verify_distributed_weighted_hypergraph_dev
 
 from .rank_owned_rup_dev import write_rank_owned_rup_shard_dev, verify_rank_owned_rup_dev
-from .stage71_polynomial_transfer_dev import PolynomialStokesDEVResult, polynomial_stokes_segment_dev
-from .stage71_multilayer_distributed_dev import distributed_multilayer_shortest_dev, verify_distributed_multilayer_shortest_dev
+from .polynomial_transfer_dev import PolynomialStokesDEVResult, polynomial_stokes_segment_dev
+from .multilayer_distributed_dev import distributed_multilayer_shortest_dev, verify_distributed_multilayer_shortest_dev
 
 from .gpu_watched_cdcl_dev import solve_gpu_watched_cdcl_dev
 
-from .stage71_reshard_dev import shard_rup_proof_dev, reshard_rup_proof_dev
-from .stage71_width_dp_dev import WidthIndependentSetDEVResult, width_independent_set_dev, verify_width_independent_set_dev
-from .stage71_markov_inference_dev import MarkovTransitionConfidenceDEVResult, markov_transition_confidence_dev
+from .reshard_dev import shard_rup_proof_dev, reshard_rup_proof_dev
+from .width_dp_dev import WidthIndependentSetDEVResult, width_independent_set_dev, verify_width_independent_set_dev
+from .markov_inference_dev import MarkovTransitionConfidenceDEVResult, markov_transition_confidence_dev
 
-from .stage71_peer_search_dev import peer_trail_prefix_cdcl_dev
-from .stage71_heat_newton_dev import accelerated_implicit_radiative_heat_dev
+from .peer_search_dev import peer_trail_prefix_cdcl_dev
+from .heat_newton_dev import accelerated_implicit_radiative_heat_dev
 
 __all__ = [
     'peer_trail_prefix_cdcl_dev', 'accelerated_implicit_radiative_heat_dev',
@@ -555,180 +555,180 @@ __all__ = [
     'NewtonKrylovDEVResult', 'solve_newton_krylov_dev',
     'GeometricMultigridDEV', 'AggregationMultigridDEV', 'MultigridDEVResult', 'PoissonBarrierDEVResult',
 ]
-from .stage71_rank_proof_dev import verify_partitioned_cnf_rup_dev, transport_rup_shards_dev
-from .stage71_width_discovery_dev import WidthDiscoveryDEVResult, discover_bounded_width_dev, verify_width_discovery_dev
+from .rank_proof_dev import verify_partitioned_cnf_rup_dev, transport_rup_shards_dev
+from .width_discovery_dev import WidthDiscoveryDEVResult, discover_bounded_width_dev, verify_width_discovery_dev
 __all__ += ['verify_partitioned_cnf_rup_dev', 'transport_rup_shards_dev', 'WidthDiscoveryDEVResult', 'discover_bounded_width_dev', 'verify_width_discovery_dev']
-from .stage71_lindblad_enclosure_dev import LindbladTaylorDEVResult, lindblad_taylor_enclosure_dev
+from .lindblad_enclosure_dev import LindbladTaylorDEVResult, lindblad_taylor_enclosure_dev
 __all__ += ['LindbladTaylorDEVResult','lindblad_taylor_enclosure_dev']
-from .stage71_time_quantum_dev import PolynomialLindbladDEVResult, polynomial_lindblad_enclosure_dev
-from .stage71_width_closure_dev import WidthClosureDEVResult, certify_width_threshold_dev, verify_width_threshold_dev
+from .time_quantum_dev import PolynomialLindbladDEVResult, polynomial_lindblad_enclosure_dev
+from .width_closure_dev import WidthClosureDEVResult, certify_width_threshold_dev, verify_width_threshold_dev
 __all__ += ['PolynomialLindbladDEVResult','polynomial_lindblad_enclosure_dev','WidthClosureDEVResult','certify_width_threshold_dev','verify_width_threshold_dev']
 __version__ = '1.1.0'
-from .stage71_peer_lemmas_dev import exchange_rup_lemmas_dev
+from .peer_lemmas_dev import exchange_rup_lemmas_dev
 __all__ += ['exchange_rup_lemmas_dev']
-from .stage71_variable_jump_dev import variable_jump_lindblad_enclosure_dev
+from .variable_jump_dev import variable_jump_lindblad_enclosure_dev
 __all__ += ['variable_jump_lindblad_enclosure_dev']
-from .stage71_message_search_dev import MessagePrefixCDCLDEVResult, message_prefix_cdcl_dev, verify_message_prefix_cdcl_dev
+from .message_search_dev import MessagePrefixCDCLDEVResult, message_prefix_cdcl_dev, verify_message_prefix_cdcl_dev
 __all__ += ['MessagePrefixCDCLDEVResult','message_prefix_cdcl_dev','verify_message_prefix_cdcl_dev']
-from .stage71_chordal_width_dev import ChordalWidthDEVResult, chordal_treewidth_dev, verify_chordal_treewidth_dev
+from .chordal_width_dev import ChordalWidthDEVResult, chordal_treewidth_dev, verify_chordal_treewidth_dev
 __all__ += ['ChordalWidthDEVResult','chordal_treewidth_dev','verify_chordal_treewidth_dev']
-from .stage71_sparse_jump_dev import sparse_variable_jump_lindblad_enclosure_dev
+from .sparse_jump_dev import sparse_variable_jump_lindblad_enclosure_dev
 __all__ += ['sparse_variable_jump_lindblad_enclosure_dev']
-from .stage71_message_reshard_dev import MessageReshardDEVResult, reshard_message_prefix_cdcl_dev
+from .message_reshard_dev import MessageReshardDEVResult, reshard_message_prefix_cdcl_dev
 __all__ += ['MessageReshardDEVResult','reshard_message_prefix_cdcl_dev']
-from .stage71_distributed_message_reshard_dev import distributed_reshard_message_prefix_cdcl_dev
+from .distributed_message_reshard_dev import distributed_reshard_message_prefix_cdcl_dev
 __all__ += ['distributed_reshard_message_prefix_cdcl_dev']
-from .stage71_width_two_dev import SmallWidthDEVResult, certify_small_width_dev, verify_small_width_dev
-from .stage71_continuum_heat_dev import FourierHeatDEVResult, periodic_fourier_heat_dev
+from .width_two_dev import SmallWidthDEVResult, certify_small_width_dev, verify_small_width_dev
+from .continuum_heat_dev import FourierHeatDEVResult, periodic_fourier_heat_dev
 __all__ += ['SmallWidthDEVResult','certify_small_width_dev','verify_small_width_dev','FourierHeatDEVResult','periodic_fourier_heat_dev']
 
-from .stage71_boundary_heat_dev import bounded_fourier_heat_dev
+from .boundary_heat_dev import bounded_fourier_heat_dev
 __all__ += ['bounded_fourier_heat_dev']
 
-from .stage71_heat_residual_dev import ContinuumHeatResidualDEVResult, continuum_heat_residual_dev
+from .heat_residual_dev import ContinuumHeatResidualDEVResult, continuum_heat_residual_dev
 __all__ += ['ContinuumHeatResidualDEVResult','continuum_heat_residual_dev']
 
-from .stage71_heat_candidate_dev import HeatCollocationDEVResult, solve_continuum_heat_collocation_dev
-from .stage71_indexed_rup_dev import IndexedRUPDEVResult, indexed_rup_verify_dev
+from .heat_candidate_dev import HeatCollocationDEVResult, solve_continuum_heat_collocation_dev
+from .indexed_rup_dev import IndexedRUPDEVResult, indexed_rup_verify_dev
 __all__ += ['HeatCollocationDEVResult','solve_continuum_heat_collocation_dev','IndexedRUPDEVResult','indexed_rup_verify_dev']
-from .stage71_adaptive_heat_dev import AdaptiveHeatDEVResult, solve_adaptive_continuum_heat_dev
-from .stage71_auto_rup_dev import AdaptiveRUPDEVResult, adaptive_rup_verify_dev
+from .adaptive_heat_dev import AdaptiveHeatDEVResult, solve_adaptive_continuum_heat_dev
+from .auto_rup_dev import AdaptiveRUPDEVResult, adaptive_rup_verify_dev
 __all__ += ['AdaptiveHeatDEVResult','solve_adaptive_continuum_heat_dev','AdaptiveRUPDEVResult','adaptive_rup_verify_dev']
 
-from .stage71_heat_multidim_dev import HeatRobinDEVResult, continuum_heat_robin_dev, Heat2DDEVResult, Heat2DCollocationDEVResult, continuum_heat_2d_residual_dev, solve_continuum_heat_2d_dev, PiecewiseHeatDEVResult, continuum_heat_piecewise_dev
+from .heat_multidim_dev import HeatRobinDEVResult, continuum_heat_robin_dev, Heat2DDEVResult, Heat2DCollocationDEVResult, continuum_heat_2d_residual_dev, solve_continuum_heat_2d_dev, PiecewiseHeatDEVResult, continuum_heat_piecewise_dev
 __all__ += ['HeatRobinDEVResult', 'continuum_heat_robin_dev', 'Heat2DDEVResult', 'Heat2DCollocationDEVResult', 'continuum_heat_2d_residual_dev', 'solve_continuum_heat_2d_dev', 'PiecewiseHeatDEVResult', 'continuum_heat_piecewise_dev']
 
-from .stage71_heat_transmission_dev import HeatTransmissionDEVResult, solve_continuum_heat_robin_dev, solve_continuum_heat_piecewise_dev
-from .stage71_heat_tensor_dev import continuum_heat_tensor_residual_dev, solve_continuum_heat_tensor_dev
+from .heat_transmission_dev import HeatTransmissionDEVResult, solve_continuum_heat_robin_dev, solve_continuum_heat_piecewise_dev
+from .heat_tensor_dev import continuum_heat_tensor_residual_dev, solve_continuum_heat_tensor_dev
 __all__ += ['HeatTransmissionDEVResult','solve_continuum_heat_robin_dev','solve_continuum_heat_piecewise_dev','continuum_heat_tensor_residual_dev','solve_continuum_heat_tensor_dev']
 
-from .stage71_heat_3d_dev import Heat3DDEVResult, Heat3DCollocationDEVResult, continuum_heat_3d_residual_dev, solve_continuum_heat_3d_dev
+from .heat_3d_dev import Heat3DDEVResult, Heat3DCollocationDEVResult, continuum_heat_3d_residual_dev, solve_continuum_heat_3d_dev
 __all__ += ['Heat3DDEVResult','Heat3DCollocationDEVResult','continuum_heat_3d_residual_dev','solve_continuum_heat_3d_dev']
 
-from .stage71_variable_transmission_dev import SpatialAdaptiveHeatDEVResult, solve_variable_transmission_heat_dev, solve_spatial_adaptive_heat_dev
+from .variable_transmission_dev import SpatialAdaptiveHeatDEVResult, solve_variable_transmission_heat_dev, solve_spatial_adaptive_heat_dev
 __all__ += ['SpatialAdaptiveHeatDEVResult','solve_variable_transmission_heat_dev','solve_spatial_adaptive_heat_dev']
 
-from .stage71_local_heat_dev import LocalAdaptiveHeatDEVResult, solve_local_adaptive_heat_dev
-from .stage71_distributed_indexed_rup_dev import DistributedIndexedRUPDEVResult, verify_partitioned_indexed_rup_dev
+from .local_heat_dev import LocalAdaptiveHeatDEVResult, solve_local_adaptive_heat_dev
+from .distributed_indexed_rup_dev import DistributedIndexedRUPDEVResult, verify_partitioned_indexed_rup_dev
 __all__ += ['LocalAdaptiveHeatDEVResult','solve_local_adaptive_heat_dev','DistributedIndexedRUPDEVResult','verify_partitioned_indexed_rup_dev']
-from .stage71_moving_heat_dev import MovingHeatDEVResult, continuum_moving_heat_residual_dev
-from .stage71_mixed_heat3d_dev import MixedHeat3DDEVResult, continuum_mixed_heat_3d_residual_dev
+from .moving_heat_dev import MovingHeatDEVResult, continuum_moving_heat_residual_dev
+from .mixed_heat3d_dev import MixedHeat3DDEVResult, continuum_mixed_heat_3d_residual_dev
 __all__ += ['MovingHeatDEVResult','continuum_moving_heat_residual_dev','MixedHeat3DDEVResult','continuum_mixed_heat_3d_residual_dev']
-from .stage71_round_rup_dev import RoundRUPDEVResult, round_rup_verify_dev
+from .round_rup_dev import RoundRUPDEVResult, round_rup_verify_dev
 __all__ += ['RoundRUPDEVResult','round_rup_verify_dev']
-from .stage71_moving_candidate_dev import solve_moving_transmission_heat_dev
-from .stage71_mixed_candidate_dev import MixedHeat3DCollocationDEVResult, solve_continuum_mixed_heat_3d_dev
+from .moving_candidate_dev import solve_moving_transmission_heat_dev
+from .mixed_candidate_dev import MixedHeat3DCollocationDEVResult, solve_continuum_mixed_heat_3d_dev
 __all__ += ['solve_moving_transmission_heat_dev','MixedHeat3DCollocationDEVResult','solve_continuum_mixed_heat_3d_dev']
-from .stage71_moving_heat_dev import continuum_prescribed_stefan_residual_dev
+from .moving_heat_dev import continuum_prescribed_stefan_residual_dev
 __all__ += ['continuum_prescribed_stefan_residual_dev']
-from .stage71_stefan_similarity_dev import StefanSimilarityDEVResult, solve_one_phase_stefan_dev, verify_one_phase_stefan_bracket_dev
-from .stage71_owner_round_rup_dev import OwnerRoundRUPDEVResult, verify_partitioned_round_rup_dev
+from .stefan_similarity_dev import StefanSimilarityDEVResult, solve_one_phase_stefan_dev, verify_one_phase_stefan_bracket_dev
+from .owner_round_rup_dev import OwnerRoundRUPDEVResult, verify_partitioned_round_rup_dev
 __all__ += ['StefanSimilarityDEVResult','solve_one_phase_stefan_dev','verify_one_phase_stefan_bracket_dev','OwnerRoundRUPDEVResult','verify_partitioned_round_rup_dev']
 
-from .stage71_two_phase_stefan_dev import solve_two_phase_stefan_dev, verify_two_phase_stefan_bracket_dev
-from .stage71_resident_watch_dev import solve_gpu_resident_watched_cdcl_dev
+from .two_phase_stefan_dev import solve_two_phase_stefan_dev, verify_two_phase_stefan_bracket_dev
+from .resident_watch_dev import solve_gpu_resident_watched_cdcl_dev
 __all__ += ['solve_two_phase_stefan_dev','verify_two_phase_stefan_bracket_dev','solve_gpu_resident_watched_cdcl_dev']
-from .stage71_minor_width_dev import MinorWidthDEVResult, certify_minor_width_dev, verify_minor_width_dev
+from .minor_width_dev import MinorWidthDEVResult, certify_minor_width_dev, verify_minor_width_dev
 __all__ += ['MinorWidthDEVResult','certify_minor_width_dev','verify_minor_width_dev']
-from .stage71_frontier_round_rup_dev import FrontierRoundRUPDEVResult, frontier_round_rup_verify_dev
+from .frontier_round_rup_dev import FrontierRoundRUPDEVResult, frontier_round_rup_verify_dev
 __all__ += ['FrontierRoundRUPDEVResult','frontier_round_rup_verify_dev']
 
-from .stage71_width_dag_dev import WidthDAGDEVResult, decide_width_dag_dev, verify_width_dag_dev
-from .stage71_async_peer_dev import AsyncPeerPrefixDEVResult, async_peer_prefix_cdcl_dev, verify_async_peer_prefix_cdcl_dev
+from .width_dag_dev import WidthDAGDEVResult, decide_width_dag_dev, verify_width_dag_dev
+from .async_peer_dev import AsyncPeerPrefixDEVResult, async_peer_prefix_cdcl_dev, verify_async_peer_prefix_cdcl_dev
 __all__ += ['WidthDAGDEVResult','decide_width_dag_dev','verify_width_dag_dev','AsyncPeerPrefixDEVResult','async_peer_prefix_cdcl_dev','verify_async_peer_prefix_cdcl_dev']
 
-from .stage71_async_lemmas_dev import lift_prefix_rup_dev, merge_global_rup_dev, resume_shared_trail_dev
+from .async_lemmas_dev import lift_prefix_rup_dev, merge_global_rup_dev, resume_shared_trail_dev
 __all__ += ['lift_prefix_rup_dev', 'merge_global_rup_dev', 'resume_shared_trail_dev']
 
-from .stage71_rank_local_cdcl_dev import async_rank_local_prefix_cdcl_dev, verify_rank_local_prefix_cdcl_dev
+from .rank_local_cdcl_dev import async_rank_local_prefix_cdcl_dev, verify_rank_local_prefix_cdcl_dev
 __all__ += ['async_rank_local_prefix_cdcl_dev','verify_rank_local_prefix_cdcl_dev']
 
-from .stage71_balanced_width_dev import BalancedWidthDEVResult, approximate_balanced_width_dev, verify_balanced_width_dev
+from .balanced_width_dev import BalancedWidthDEVResult, approximate_balanced_width_dev, verify_balanced_width_dev
 __all__ += ['BalancedWidthDEVResult','approximate_balanced_width_dev','verify_balanced_width_dev']
 
-from .stage71_stefan_barriers_dev import StefanBarrierDEVResult, certify_stefan_barriers_dev, verify_stefan_barriers_dev
+from .stefan_barriers_dev import StefanBarrierDEVResult, certify_stefan_barriers_dev, verify_stefan_barriers_dev
 __all__ += ['StefanBarrierDEVResult', 'certify_stefan_barriers_dev', 'verify_stefan_barriers_dev']
 
-from .stage71_stefan_construct_dev import StefanConstructionDEVResult, construct_stefan_barriers_dev, verify_constructed_stefan_barriers_dev
+from .stefan_construct_dev import StefanConstructionDEVResult, construct_stefan_barriers_dev, verify_constructed_stefan_barriers_dev
 __all__ += ['StefanConstructionDEVResult', 'construct_stefan_barriers_dev', 'verify_constructed_stefan_barriers_dev']
 
-from .stage71_two_phase_barriers_dev import TwoPhaseStefanBarrierDEVResult, certify_two_phase_stefan_barriers_dev, verify_two_phase_stefan_barriers_dev
+from .two_phase_barriers_dev import TwoPhaseStefanBarrierDEVResult, certify_two_phase_stefan_barriers_dev, verify_two_phase_stefan_barriers_dev
 __all__ += ['TwoPhaseStefanBarrierDEVResult', 'certify_two_phase_stefan_barriers_dev', 'verify_two_phase_stefan_barriers_dev']
 
-from .stage71_two_phase_construct_dev import TwoPhaseStefanConstructionDEVResult, construct_two_phase_stefan_barriers_dev, verify_constructed_two_phase_stefan_barriers_dev
+from .two_phase_construct_dev import TwoPhaseStefanConstructionDEVResult, construct_two_phase_stefan_barriers_dev, verify_constructed_two_phase_stefan_barriers_dev
 __all__ += ['TwoPhaseStefanConstructionDEVResult', 'construct_two_phase_stefan_barriers_dev', 'verify_constructed_two_phase_stefan_barriers_dev']
 
-from .stage71_quadratic_geometry_heat_dev import QuadraticGeometryHeatDEVResult, certify_quadratic_geometry_heat_dev, verify_quadratic_geometry_heat_dev
+from .quadratic_geometry_heat_dev import QuadraticGeometryHeatDEVResult, certify_quadratic_geometry_heat_dev, verify_quadratic_geometry_heat_dev
 __all__ += ['QuadraticGeometryHeatDEVResult', 'certify_quadratic_geometry_heat_dev', 'verify_quadratic_geometry_heat_dev']
 
-from .stage71_dual_tree_correlation_dev import dual_tree_correlation_dimension_dev
+from .dual_tree_correlation_dev import dual_tree_correlation_dimension_dev
 __all__ += ['dual_tree_correlation_dimension_dev']
 
-from .stage71_multistep_mixing_dev import MultistepMarkovMixingDEVResult, multistep_markov_mixing_dev, verify_multistep_markov_mixing_dev
+from .multistep_mixing_dev import MultistepMarkovMixingDEVResult, multistep_markov_mixing_dev, verify_multistep_markov_mixing_dev
 __all__ += ['MultistepMarkovMixingDEVResult', 'multistep_markov_mixing_dev', 'verify_multistep_markov_mixing_dev']
 
-from .stage71_haar_dev import HaarMultiscaleDEVResult, haar_multiscale_dev, verify_haar_multiscale_dev
+from .haar_dev import HaarMultiscaleDEVResult, haar_multiscale_dev, verify_haar_multiscale_dev
 __all__ += ['HaarMultiscaleDEVResult', 'haar_multiscale_dev', 'verify_haar_multiscale_dev']
 
-from .stage72_relu_dev import ReLUNetworkDEVResult, certify_relu_network_dev, verify_relu_network_dev
+from .relu_dev import ReLUNetworkDEVResult, certify_relu_network_dev, verify_relu_network_dev
 __all__ += ['ReLUNetworkDEVResult', 'certify_relu_network_dev', 'verify_relu_network_dev']
 
-from .stage72_gnn_dev import GNNMessagePassingDEVResult, certify_gnn_message_passing_dev, verify_gnn_message_passing_dev
+from .gnn_dev import GNNMessagePassingDEVResult, certify_gnn_message_passing_dev, verify_gnn_message_passing_dev
 __all__ += ['GNNMessagePassingDEVResult', 'certify_gnn_message_passing_dev', 'verify_gnn_message_passing_dev']
 
-from .stage72_subdivision_dev import ReLUSubdivisionDEVResult, certify_relu_subdivision_dev, verify_relu_subdivision_dev
+from .subdivision_dev import ReLUSubdivisionDEVResult, certify_relu_subdivision_dev, verify_relu_subdivision_dev
 __all__ += ['ReLUSubdivisionDEVResult', 'certify_relu_subdivision_dev', 'verify_relu_subdivision_dev']
 
-from .stage72_affine_proof_dev import ReLUAffineProofDEVResult, ReLUPartitionProofDEVResult, certify_relu_affine_proof_dev, verify_relu_affine_proof_dev, certify_relu_partition_proof_dev, verify_relu_partition_proof_dev
+from .affine_proof_dev import ReLUAffineProofDEVResult, ReLUPartitionProofDEVResult, certify_relu_affine_proof_dev, verify_relu_affine_proof_dev, certify_relu_partition_proof_dev, verify_relu_partition_proof_dev
 __all__ += ['ReLUAffineProofDEVResult', 'ReLUPartitionProofDEVResult', 'certify_relu_affine_proof_dev', 'verify_relu_affine_proof_dev', 'certify_relu_partition_proof_dev', 'verify_relu_partition_proof_dev']
 
-from .stage72_uncertain_dev import UncertainReLUDEVResult, certify_uncertain_relu_dev, verify_uncertain_relu_dev
+from .uncertain_dev import UncertainReLUDEVResult, certify_uncertain_relu_dev, verify_uncertain_relu_dev
 __all__ += ['UncertainReLUDEVResult', 'certify_uncertain_relu_dev', 'verify_uncertain_relu_dev']
 
-from .stage72_gnn_proof_dev import GNNAffineProofDEVResult, GNNPartitionProofDEVResult, certify_gnn_affine_proof_dev, verify_gnn_affine_proof_dev, certify_gnn_partition_proof_dev, verify_gnn_partition_proof_dev
+from .gnn_proof_dev import GNNAffineProofDEVResult, GNNPartitionProofDEVResult, certify_gnn_affine_proof_dev, verify_gnn_affine_proof_dev, certify_gnn_partition_proof_dev, verify_gnn_partition_proof_dev
 __all__ += ['GNNAffineProofDEVResult', 'GNNPartitionProofDEVResult', 'certify_gnn_affine_proof_dev', 'verify_gnn_affine_proof_dev', 'certify_gnn_partition_proof_dev', 'verify_gnn_partition_proof_dev']
 
-from .stage72_dyadic_proof_dev import certify_relu_dyadic_proof_dev, verify_relu_dyadic_proof_dev, certify_gnn_dyadic_proof_dev, verify_gnn_dyadic_proof_dev
+from .dyadic_proof_dev import certify_relu_dyadic_proof_dev, verify_relu_dyadic_proof_dev, certify_gnn_dyadic_proof_dev, verify_gnn_dyadic_proof_dev
 __all__ += ['certify_relu_dyadic_proof_dev', 'verify_relu_dyadic_proof_dev', 'certify_gnn_dyadic_proof_dev', 'verify_gnn_dyadic_proof_dev']
 
-from .stage72_parameter_partition_dev import ParameterPartitionDEVResult, certify_parameter_partition_dev, verify_parameter_partition_dev
+from .parameter_partition_dev import ParameterPartitionDEVResult, certify_parameter_partition_dev, verify_parameter_partition_dev
 __all__ += ['ParameterPartitionDEVResult', 'certify_parameter_partition_dev', 'verify_parameter_partition_dev']
 
-from .stage72_monotone_gnn_dev import MonotoneGNNPartitionDEVResult, certify_monotone_gnn_partition_dev, verify_monotone_gnn_partition_dev
+from .monotone_gnn_dev import MonotoneGNNPartitionDEVResult, certify_monotone_gnn_partition_dev, verify_monotone_gnn_partition_dev
 __all__ += ['MonotoneGNNPartitionDEVResult', 'certify_monotone_gnn_partition_dev', 'verify_monotone_gnn_partition_dev']
 
-from .stage73_polynomial_box_dev import PolynomialBoxDEVResult, certify_polynomial_box_dev, verify_polynomial_box_dev
+from .polynomial_box_dev import PolynomialBoxDEVResult, certify_polynomial_box_dev, verify_polynomial_box_dev
 __all__ += ['PolynomialBoxDEVResult', 'certify_polynomial_box_dev', 'verify_polynomial_box_dev']
 
-from .stage73_constrained_box_dev import ConstrainedPolynomialBoxDEVResult, certify_constrained_polynomial_box_dev, verify_constrained_polynomial_box_dev
+from .constrained_box_dev import ConstrainedPolynomialBoxDEVResult, certify_constrained_polynomial_box_dev, verify_constrained_polynomial_box_dev
 __all__ += ['ConstrainedPolynomialBoxDEVResult', 'certify_constrained_polynomial_box_dev', 'verify_constrained_polynomial_box_dev']
 
-from .stage73_derivative_sos_dev import DerivativePolynomialBoxDEVResult, certify_derivative_polynomial_box_dev, verify_derivative_polynomial_box_dev, verify_polynomial_sos_bound_dev
+from .derivative_sos_dev import DerivativePolynomialBoxDEVResult, certify_derivative_polynomial_box_dev, verify_derivative_polynomial_box_dev, verify_polynomial_sos_bound_dev
 __all__ += ['DerivativePolynomialBoxDEVResult', 'certify_derivative_polynomial_box_dev', 'verify_derivative_polynomial_box_dev', 'verify_polynomial_sos_bound_dev']
 
-from .stage73_least_squares_dev import LeastSquaresBoxDEVResult, certify_least_squares_box_dev, verify_least_squares_box_dev
+from .least_squares_dev import LeastSquaresBoxDEVResult, certify_least_squares_box_dev, verify_least_squares_box_dev
 __all__ += ['LeastSquaresBoxDEVResult', 'certify_least_squares_box_dev', 'verify_least_squares_box_dev']
 
-from .stage73_trust_region_dev import TrustRegionDEVResult, certify_trust_region_dev, verify_trust_region_dev
+from .trust_region_dev import TrustRegionDEVResult, certify_trust_region_dev, verify_trust_region_dev
 __all__ += ['TrustRegionDEVResult', 'certify_trust_region_dev', 'verify_trust_region_dev']
 
-from .stage73_sos_discovery_dev import SOSDiscoveryDEVResult, discover_polynomial_sos_bound_dev
+from .sos_discovery_dev import SOSDiscoveryDEVResult, discover_polynomial_sos_bound_dev
 __all__ += ['SOSDiscoveryDEVResult', 'discover_polynomial_sos_bound_dev']
 
-from .stage73_constrained_pruning_dev import ConstrainedFaceDEVResult, certify_constrained_face_dev, verify_constrained_face_dev, verify_constrained_convex_kkt_dev
+from .constrained_pruning_dev import ConstrainedFaceDEVResult, certify_constrained_face_dev, verify_constrained_face_dev, verify_constrained_convex_kkt_dev
 __all__ += ['ConstrainedFaceDEVResult', 'certify_constrained_face_dev', 'verify_constrained_face_dev', 'verify_constrained_convex_kkt_dev']
 
-from .stage74_polynomial_relation_dev import PolynomialRelationDEVResult, discover_polynomial_relation_dev, verify_polynomial_relation_dev
+from .polynomial_relation_dev import PolynomialRelationDEVResult, discover_polynomial_relation_dev, verify_polynomial_relation_dev
 __all__ += ['PolynomialRelationDEVResult', 'discover_polynomial_relation_dev', 'verify_polynomial_relation_dev']
 
-from .stage74_rational_relation_dev import RationalRelationDEVResult, discover_rational_relation_dev, verify_rational_relation_dev
+from .rational_relation_dev import RationalRelationDEVResult, discover_rational_relation_dev, verify_rational_relation_dev
 __all__ += ['RationalRelationDEVResult', 'discover_rational_relation_dev', 'verify_rational_relation_dev']
 
-from .stage74_rational_reconstruction_dev import RationalReconstructionDEVResult, ReconstructedRelationDEVResult, reconstruct_rational_dev, verify_rational_reconstruction_dev, reconstruct_relation_dev, verify_reconstructed_relation_dev
+from .rational_reconstruction_dev import RationalReconstructionDEVResult, ReconstructedRelationDEVResult, reconstruct_rational_dev, verify_rational_reconstruction_dev, reconstruct_relation_dev, verify_reconstructed_relation_dev
 __all__ += ['RationalReconstructionDEVResult', 'ReconstructedRelationDEVResult', 'reconstruct_rational_dev', 'verify_rational_reconstruction_dev', 'reconstruct_relation_dev', 'verify_reconstructed_relation_dev']
 
-from .stage74_polynomial_invariant_dev import PolynomialInvariantDEVResult, discover_polynomial_invariant_dev, verify_polynomial_invariant_dev
+from .polynomial_invariant_dev import PolynomialInvariantDEVResult, discover_polynomial_invariant_dev, verify_polynomial_invariant_dev
 __all__ += ['PolynomialInvariantDEVResult', 'discover_polynomial_invariant_dev', 'verify_polynomial_invariant_dev']
 
-from .stage74_polynomial_ideal_dev import PolynomialIdealDEVResult, discover_polynomial_ideal_dev, verify_polynomial_ideal_dev
+from .polynomial_ideal_dev import PolynomialIdealDEVResult, discover_polynomial_ideal_dev, verify_polynomial_ideal_dev
 __all__ += ['PolynomialIdealDEVResult', 'discover_polynomial_ideal_dev', 'verify_polynomial_ideal_dev']

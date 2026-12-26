@@ -6,8 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 import struct
 from .combinatorial_dev import CNFDEV,_nat,_guard,_CAP,verify_sat_assignment_dev
-from .stage71_acceleration_dev import _prefix_cnf
-from .stage71_persistent_dev import _identity
+from .acceleration_dev import _prefix_cnf
+from .persistent_dev import _identity
 from .advanced_quantum_dev import _collective,_same
 
 

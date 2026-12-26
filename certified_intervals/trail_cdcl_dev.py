@@ -1,5 +1,5 @@
 """DEV80 propagation-fixpoint checkpoints for watched CDCL. Adapted from
-stage71_acceleration_dev.solve_watched_cdcl_dev (DEV76). No live MPI/GPU.
+acceleration_dev.solve_watched_cdcl_dev (DEV76). No live MPI/GPU.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -7,11 +7,11 @@ from hashlib import sha256
 from tempfile import NamedTemporaryFile
 import os,struct
 from .combinatorial_dev import CNFDEV,_nat,_guard,_bits,_CAP
-from .stage71_paged_cnf_dev import _new_clause_db
-from .stage71_watch_templates_dev import _watch_seed_rows
-from .stage71_proof_search_dev import CDCLDEVResult,_Limit,verify_cdcl_dev
-from .stage71_recovery_dev import _validate_partial
-from .stage71_persistent_dev import _identity
+from .paged_cnf_dev import _new_clause_db
+from .watch_templates_dev import _watch_seed_rows
+from .proof_search_dev import CDCLDEVResult,_Limit,verify_cdcl_dev
+from .recovery_dev import _validate_partial
+from .persistent_dev import _identity
 
 @dataclass(frozen=True,slots=True)
 class CDCLTrailCheckpointDEV:
@@ -258,8 +258,8 @@ def async_trail_prefix_cdcl_dev(cnf,directory,*,depth=2,comm=None,max_dispatches
     No peer-to-peer stealing, no rank-loss recovery, no real MPI certification.
     """
     from .advanced_quantum_dev import _collective,_same
-    from .stage71_acceleration_dev import _prefix_cnf
-    from .stage71_persistent_dev import PersistentPrefixCDCLDEVResult,_publish
+    from .acceleration_dev import _prefix_cnf
+    from .persistent_dev import PersistentPrefixCDCLDEVResult,_publish
     from .streamed_rup_dev import verify_streamed_prefix_cdcl_dev
     from .combinatorial_dev import verify_sat_assignment_dev
     rank=0 if comm is None else comm.Get_rank();P=1 if comm is None else comm.Get_size()
