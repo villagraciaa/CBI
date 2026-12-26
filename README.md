@@ -1,5 +1,7 @@
 # Certified Binary Intervals (CBI)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25645459.svg)](https://doi.org/10.5281/zenodo.25645459)
+
 **Certified Arithmetic and High-Performance Validated Scientific Computing**
 
 **Version 1.1.0 | Python 3.10+ | MIT License**
