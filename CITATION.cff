@@ -5,7 +5,6 @@ type: software
 authors:
   - family-names: Villagracia
     given-names: Al Rey
-version: 1.1.0
-license: MIT
+version: 1.1.1
+license-url: https://github.com/villagraciaa/CBI/blob/main/LICENSE
 repository-code: https://github.com/villagraciaa/CBI
-doi: 10.5281/zenodo.25645459
