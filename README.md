@@ -4,7 +4,7 @@
 
 CBI is a Python library for exact integer arithmetic, arbitrary-precision binary interval and ball arithmetic, and validated numerical computing. Its fixed-point representation supports outward-rounded enclosures, while optional accelerated kernels provide additional computational paths.
 
-Previous archived release: [Zenodo DOI 10.5281/zenodo.25673492](https://doi.org/10.5281/zenodo.25673492). This DOI is not assigned to the new core release.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25674722.svg)](https://doi.org/10.5281/zenodo.25674722)
 
 ## Capabilities
 
@@ -60,7 +60,7 @@ This core-only release excludes domain-specific physics, graph/SAT, AI and other
 
 If you use CBI in research, please cite the software version and record the exact Git commit used.
 
-Villagracia, A. R. (2026). *Certified Binary Intervals (CBI)* (Version 1.0.0) [Computer software]. GitHub. https://github.com/villagraciaa/CBI
+Villagracia, A. R. (2026). *Certified Binary Intervals (CBI)* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25674722
 
 The earlier archived release has DOI 10.5281/zenodo.25673492. Cite the actual version used.
 
@@ -70,7 +70,8 @@ The earlier archived release has DOI 10.5281/zenodo.25673492. Cite the actual ve
   title   = {Certified Binary Intervals (CBI)},
   year    = {2026},
   version = {1.0.0},
-  url     = {https://github.com/villagraciaa/CBI}
+  doi     = {10.5281/zenodo.25674722},
+  url     = {https://doi.org/10.5281/zenodo.25674722}
 }
 ```
 

@@ -2,15 +2,24 @@ name: Publish to PyPI
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/publish.yml']
+    paths:
+      - '.github/workflows/publish.yml'
+      - 'pyproject.toml'
+      - 'README.md'
+      - 'CITATION.cff'
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Publish to PyPI after successful validation'
+        description: Publish to PyPI after successful package validation
         type: boolean
         default: false
 permissions:
   contents: read
+concurrency:
+  group: cbi-pypi-release
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - name: Install packaging tools
         run: python -m pip install --upgrade pip build twine 'setuptools>=77' wheel
       - name: Check release source metadata
@@ -27,15 +36,32 @@ jobs:
           import pathlib, tomllib
           p = tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']
           assert p['version'] == '1.0.0', p
+          assert p['name'] == 'certified-binary-intervals', p
+          assert p['urls']['DOI'] == 'https://doi.org/10.5281/zenodo.25674722'
           assert p['license'] == 'LicenseRef-Academic-Noncommercial-1.0', p
           assert pathlib.Path('LICENSE').read_text().startswith('# Academic and Noncommercial Research License 1.0')
+          for name in ('README.md', 'CITATION.cff'):
+              assert '10.5281/zenodo.25674722' in pathlib.Path(name).read_text(), name
           assert pathlib.Path('certified_intervals/__init__.py').is_file()
-          print(p)
           PY
       - name: Build wheel
         run: python -m build --wheel
       - name: Validate wheel metadata
         run: python -m twine check --strict dist/*
+      - name: Audit wheel payload
+        run: |
+          python - <<'PY'
+          import pathlib, zipfile
+          wheels = list(pathlib.Path('dist').glob('*.whl'))
+          assert len(wheels) == 1 and wheels[0].name == 'certified_binary_intervals-1.0.0-py3-none-any.whl'
+          with zipfile.ZipFile(wheels[0]) as z:
+              names = set(z.namelist())
+              assert not any(n.startswith(('cbi_extensions/', 'qualification/', 'tests/', 'tests_dev/')) for n in names)
+              expected = {p.as_posix() for p in pathlib.Path('certified_intervals').rglob('*') if p.is_file() and p.suffix in ('.py', '.cu')}
+              assert {n for n in names if n.startswith('certified_intervals/')} == expected
+              for name in expected:
+                  assert z.read(name) == pathlib.Path(name).read_bytes(), name
+          PY
       - name: Install and smoke test wheel
         run: |
           python -m venv /tmp/cbi-wheel-test
@@ -47,6 +73,8 @@ jobs:
           m = metadata('certified-binary-intervals')
           assert certified_intervals.__version__ == m['Version'] == '1.0.0'
           assert m['License-Expression'] == 'LicenseRef-Academic-Noncommercial-1.0'
+          assert 'DOI, https://doi.org/10.5281/zenodo.25674722' in m.get_all('Project-URL')
+          assert all(hasattr(certified_intervals, n) for n in certified_intervals.__all__)
           print(certified_intervals.__file__)
           PY
       - name: Record wheel checksum
@@ -57,7 +85,7 @@ jobs:
           path: dist/*.whl
           if-no-files-found: error
   publish:
-    if: ${{ github.ref == 'refs/heads/main' && (inputs.publish || (github.event_name == 'push' && github.event.head_commit.message == 'Publish CBI core 1.0.0')) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main') || (github.event_name == 'release' && github.event.release.tag_name == 'v1.0.0' && !github.event.release.prerelease) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish CBI 1.0.0 with Zenodo DOI') }}
     needs: build
     runs-on: ubuntu-latest
     environment: pypi
