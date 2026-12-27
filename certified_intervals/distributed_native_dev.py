@@ -136,7 +136,7 @@ class NativePeriodicFFTDEV(PeriodicFFTDEV):
     PCG implementation. Host CPU plans only; existing GPU solver is unchanged.
     All ranks must construct/close/use in identical order. No automatic routing.
     """
-    def __init__(self, shape, *, library, weights=None, shift=0, comm=None,
+    def __init__(self, shape, *, library=None, weights=None, shift=0, comm=None,
                  max_payload_bytes=256*1024**2):
         self._native_plans=[]
         self._native_closed=False

@@ -91,6 +91,21 @@ def verify_sat_assignment_dev(cnf,assignment,*,assumptions=()):
     return (x&t)==t and not (x&f) and all((p&x) or (q&~x) for p,q in cnf.clauses)
 
 
+def _scan_clauses(cnf,t,f,allowance,end=float('inf'),offset=0):
+    """Shared deterministic clause scan, with explicit visit accounting."""
+    used=t|f; unit=None; conflict=None; branch=0; visits=0
+    for i,(p,q) in enumerate(cnf.clauses):
+        if visits>=allowance or ((offset+visits)&1023)==0 and monotonic()>=end:
+            return conflict,unit,branch,visits,True
+        visits+=1
+        if p&q or p&t or q&f:continue
+        a=(p|q)&~used
+        if not a:conflict=i;break
+        if not branch:branch=a&-a
+        if unit is None and not a&(a-1):unit=(i,a,bool(p&a))
+    return conflict,unit,branch,visits,False
+
+
 def solve_sat_dev(cnf,*,assumptions=(),max_steps=100_000,max_clause_visits=10_000_000,max_proof_tokens=100_000,seconds=None,max_workspace_bytes=_CAP):
     """DPLL with unit propagation and chronological DFS. Tokens: split +v (1-based),
     unit -(clause+1), conflict n+1+clause. True branch first. UNSAT_CANDIDATE
@@ -104,14 +119,9 @@ def solve_sat_dev(cnf,*,assumptions=(),max_steps=100_000,max_clause_visits=10_00
     while stack:
         if steps>=ms or len(proof)>=mp or monotonic()>=end:return SATSearchDEVResult('LIMIT',None,(),steps,visits)
         t,f=stack.pop();steps+=1;used=t|f;unit=None;conflict=None;branch=0
-        for i,(p,q) in enumerate(cnf.clauses):
-            if visits>=mv or (visits&1023)==0 and monotonic()>=end:return SATSearchDEVResult('LIMIT',None,(),steps,visits)
-            visits+=1
-            if p&q or p&t or q&f:continue
-            a=(p|q)&~used
-            if not a:conflict=i;break
-            if not branch:branch=a&-a
-            if unit is None and not a&(a-1):unit=(i,a,bool(p&a))
+        conflict,unit,branch,scanned,limited=_scan_clauses(cnf,t,f,mv-visits,end,visits)
+        visits+=scanned
+        if limited:return SATSearchDEVResult('LIMIT',None,(),steps,visits)
         if conflict is not None:proof.append(n+1+conflict);continue
         if unit is not None:
             i,b,positive=unit;proof.append(-i-1);stack.append((t|b,f) if positive else (t,f|b));continue

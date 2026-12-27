@@ -19,6 +19,9 @@ license = "LicenseRef-Academic-Noncommercial-1.0"
 license-files = ["LICENSE"]
 authors = [{name = "Al Rey Villagracia"}]
 
+[project.optional-dependencies]
+acceleration = ["numpy", "numba"]
+
 [project.urls]
 "Author ORCID" = "https://orcid.org/0000-0002-9598-0069"
 Repository = "https://github.com/villagraciaa/CBI"
@@ -27,4 +30,4 @@ Repository = "https://github.com/villagraciaa/CBI"
 include = ["certified_intervals*"]
 
 [tool.setuptools.package-data]
-certified_intervals = ["api_contract.json", "numerical_freeze_0_99.json", "numerical_freeze_1_0rc2.json", "numerical_freeze_1_0.json", "rc_contract.json", "gpu/*.cu", "native/*.cpp"]
+certified_intervals = ["gpu/*.cu"]

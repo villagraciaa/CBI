@@ -1,6 +1,5 @@
 """Reuse-first native FFT candidates and inherited interval verification; no auto dispatch."""
 from __future__ import annotations
-import ctypes as ct
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -13,28 +12,14 @@ from .complex import ComplexBall
 from .core import Interval
 from .fft import fft, ifft
 from .transforms import dft, idft
+from .python_fft import shared_plan
 
 
 def build_native_fft_dev(output, *, compiler='c++'):
-    if os.name != 'posix': raise RuntimeError('POSIX native build only')
-    dest=Path(output).expanduser().resolve();dest.parent.mkdir(parents=True,exist_ok=True)
-    src=resources.files('certified_intervals').joinpath('native','fft_dev.cpp')
-    with resources.as_file(src) as path, tempfile.TemporaryDirectory(dir=dest.parent) as work:
-        target=Path(work)/dest.name
-        subprocess.run([compiler,'-std=c++17','-O3','-fPIC','-dynamiclib' if sys.platform=='darwin' else '-shared',str(path),'-o',str(target)],check=True)
-        os.replace(target,dest)
-    return dest
+    """Retired compatibility entry point; CPU execution needs no library."""
+    raise NotImplementedError("CBI C++ builder retired; construct the Python backend without a library")
 
 
-@lru_cache(maxsize=8)
-def _load(path):
-    lib=ct.CDLL(path);p=ct.c_void_p;i=ct.c_int64
-    lib.cbi_fft_dev_abi.argtypes=[];lib.cbi_fft_dev_abi.restype=ct.c_int
-    if lib.cbi_fft_dev_abi()!=1:raise RuntimeError('native FFT ABI mismatch')
-    lib.cbi_fft_plan.argtypes=[i];lib.cbi_fft_plan.restype=p
-    lib.cbi_fft_destroy.argtypes=[p];lib.cbi_fft_destroy.restype=None
-    lib.cbi_fft_execute.argtypes=[p,i,p,p,ct.c_int];lib.cbi_fft_execute.restype=ct.c_int
-    return lib
 
 
 def _length(n):
@@ -45,7 +30,7 @@ def _length(n):
 
 def _sizes(n):
     blue=bool(n&(n-1));m=1<<(2*n-2).bit_length() if blue else n
-    return 16*(m//2+(n+m if blue else 0)),16*m
+    return 32*m+16*n,128*m
 
 
 class NativeFFTPlanDEV:
@@ -58,7 +43,7 @@ class NativeFFTPlanDEV:
     """
     certified=False
     status='DEV_NATIVE_FFT_PENDING'
-    def __init__(self,shape,*,library,axes=None,norm='backward',max_payload_bytes=256*1024**2):
+    def __init__(self,shape,*,library=None,axes=None,norm='backward',max_payload_bytes=256*1024**2):
         import numpy as np
         self.np=np;self.shape=tuple(_length(n) for n in shape)
         if not self.shape:raise ValueError('nonempty shape required')
@@ -72,23 +57,18 @@ class NativeFFTPlanDEV:
         lengths=set(self.shape[a] for a in self.axes)
         self.payload_bytes=sum(_sizes(n)[0] for n in lengths)+max(_sizes(n)[1] for n in lengths)+64*prod(self.shape)
         if self.payload_bytes>self.cap:raise MemoryError('FFT payload cap')
-        self.lib=_load(str(Path(library).expanduser().resolve()))
         try:
-            for n in sorted(lengths):
-                p=self.lib.cbi_fft_plan(n)
-                if not p:raise MemoryError('native FFT plan allocation failed')
-                self._plans[n]=p
+            for n in sorted(lengths):self._plans[n]=shared_plan(n)
         except BaseException:
             self.close();raise
     def close(self):
         with self._lock:
             if not self._closed:
-                for p in self._plans.values():self.lib.cbi_fft_destroy(p)
                 self._plans.clear();self._closed=True
     def __enter__(self):return self
     def __exit__(self,*exc):self.close()
     def __del__(self):
-        if hasattr(self,'lib'):
+        if hasattr(self,'_lock'):
             try:self.close()
             except Exception:pass
     def _scale(self,a,inverse):
@@ -107,9 +87,7 @@ class NativeFFTPlanDEV:
                 n=self.shape[axis];src=np.ascontiguousarray(np.moveaxis(a,axis,-1),dtype=np.complex128)
                 # Drop previous owned array before allocating the next output.
                 a=None
-                out=np.empty_like(src)
-                rc=self.lib.cbi_fft_execute(self._plans[n],src.size//n,ct.c_void_p(src.ctypes.data),ct.c_void_p(out.ctypes.data),int(bool(inverse)))
-                if rc:raise ArithmeticError('native FFT execution failed: '+str(rc))
+                out=self._plans[n].execute(src,inverse=bool(inverse))
                 del src
                 a=np.moveaxis(out,-1,axis);del out
                 if not np.all(np.isfinite(a)):raise ArithmeticError('nonfinite FFT output')

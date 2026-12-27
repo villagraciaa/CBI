@@ -1,9 +1,8 @@
 """Independent FP64 BLAS-like DEV subset, never auto-selected or certified.
-CPU compiled C++ via explicit build; GPU native tiled GEMM and CuPy primitives.
+CPU independent blocked Python arithmetic; GPU native tiled GEMM and CuPy primitives.
 Row-major arrays, no legacy Fortran/CBLAS ABI. Optional NumPy/CuPy dependencies.
 """
 from __future__ import annotations
-import ctypes as ct
 from functools import lru_cache
 from importlib import resources
 from pathlib import Path
@@ -13,31 +12,10 @@ from .linalg import Matrix
 
 
 def build_native_blas_dev(output, *, compiler='c++', openmp=False):
-    """Explicit build on POSIX (Linux/macOS); no install or implicit compilation."""
-    if os.name != 'posix':
-        raise RuntimeError('native DEV build supports POSIX hosts only')
-    dest=Path(output).expanduser().resolve()
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    src=resources.files('certified_intervals').joinpath('native','blas_dev.cpp')
-    with resources.as_file(src) as path, tempfile.TemporaryDirectory(dir=dest.parent) as work:
-        target=Path(work)/dest.name
-        cmd=[compiler,'-std=c++17','-O3','-fPIC', '-dynamiclib' if sys.platform=='darwin' else '-shared']
-        if openmp: cmd.append('-fopenmp')
-        subprocess.run(cmd+[str(path),'-o',str(target)],check=True)
-        os.replace(target,dest)
-    return dest
+    """Retired compatibility entry point; CPU execution needs no library."""
+    raise NotImplementedError("CBI C++ builder retired; construct the Python backend without a library")
 
 
-@lru_cache(maxsize=8)
-def _load(path):
-    lib=ct.CDLL(path)
-    lib.cbi_blas_dev_abi.argtypes=[];lib.cbi_blas_dev_abi.restype=ct.c_int
-    if lib.cbi_blas_dev_abi()!=1: raise RuntimeError('native BLAS DEV ABI mismatch')
-    i,p=ct.c_int64,ct.c_void_p
-    for pre in ('d','z'):
-        for name,args,ret in [('gemm',[i,i,i,p,p,p],None),('gemv',[i,i,p,p,p],None),('axpy',[i,p,p,p,p],None),('dot',[i,p,p,p,ct.c_int],None),('nrm2',[i,p],ct.c_double)]:
-            fn=getattr(lib,'cbi_'+pre+name);fn.argtypes=args;fn.restype=ret
-    return lib
 
 
 @lru_cache(maxsize=16)
@@ -60,8 +38,7 @@ class NativeBLASDEV:
         self.np=np;self.backend=backend;self.cap=int(max_output_bytes)
         if self.cap<=0:raise ValueError('positive output cap required')
         if backend=='cpu':
-            if library is None:raise ValueError('explicit compiled native library path required')
-            self.lib=_load(str(Path(library).expanduser().resolve()));self.xp=np;self.device=None
+            self.xp=np;self.device=None
         elif backend=='gpu':
             import cupy as cp
             self.xp=cp;self.device=cp.cuda.Device().id if gpu_device is None else int(gpu_device)
@@ -84,9 +61,6 @@ class NativeBLASDEV:
     def _check(self,a):
         if not bool(self.xp.all(self.xp.isfinite(a))):raise ArithmeticError('nonfinite result')
         return a
-    def _fn(self,a,name):return getattr(self.lib,'cbi_'+('z' if a.dtype.kind=='c' else 'd')+name)
-    @staticmethod
-    def _ptr(a):return ct.c_void_p(a.ctypes.data)
     def _op(self,a,trans):
         if a.ndim!=2:raise ValueError('matrix required')
         if trans=='N':return a
@@ -98,7 +72,18 @@ class NativeBLASDEV:
         if k!=kb:raise ValueError('incompatible matrices')
         c=self._empty((m,n),a.dtype)
         if not m or not n:return c
-        if self.backend=='cpu':self._fn(a,'gemm')(m,n,k,self._ptr(a),self._ptr(b),self._ptr(c))
+        if self.backend=='cpu':
+            from .cpu_acceleration import compiled
+            kernel=compiled("gemm")
+            if kernel is not None:
+                kernel(a,b,c)
+                return c
+            c.fill(0)
+            for i in range(0,m,64):
+                for j in range(0,n,64):
+                    tile=c[i:i+64,j:j+64]
+                    for p in range(0,k,32):
+                        tile += self.np.sum(a[i:i+64,p:p+32,None]*b[None,p:p+32,j:j+64],axis=1)
         else:
             if (m+15)//16>65535:raise ValueError('CUDA grid y limit; split output rows')
             if (n+15)//16>2147483647:raise ValueError('CUDA grid x limit')
@@ -132,7 +117,7 @@ class NativeBLASDEV:
             if old is None and be!=0:raise ValueError('nonzero beta requires y')
             if al==0:out=self._empty((a.shape[0],),a.dtype);out.fill(0)
             elif self.backend=='cpu':
-                out=self._empty((a.shape[0],),a.dtype);self._fn(a,'gemv')(*a.shape,self._ptr(a),self._ptr(v),self._ptr(out));out*=al
+                out=self._empty((a.shape[0],),a.dtype);out[:]=self.np.sum(a*v[None,:],axis=1);out*=al
             else:out=self._product(a,v.reshape(-1,1)).reshape(-1);out*=al
             if be!=0:out+=be*old
             return self._check(out)
@@ -141,27 +126,20 @@ class NativeBLASDEV:
             a,u,v=self._arrays(alpha,x,y)
             if a.size!=1 or u.ndim!=1 or u.shape!=v.shape:raise ValueError('incompatible AXPY arguments')
             z=self._empty(u.shape,u.dtype)
-            if self.backend=='cpu':self._fn(u,'axpy')(u.size,self._ptr(a),self._ptr(u),self._ptr(v),self._ptr(z))
-            else:z[:]=a.item()*u+v
+            z[:]=a.item()*u+v
             return self._check(z)
     def dot(self,x,y,*,conjugate=True):
         with self._context():
             u,v=self._arrays(x,y)
             if u.ndim!=1 or u.shape!=v.shape:raise ValueError('incompatible DOT arguments')
-            if self.backend=='cpu':
-                out=self._empty((1,),u.dtype);self._fn(u,'dot')(u.size,self._ptr(u),self._ptr(v),self._ptr(out),int(bool(conjugate)))
-                return self._check(out).item()
             return self._check(self.xp.sum((u.conj() if conjugate else u)*v)).item()
     def nrm2(self,x):
         with self._context():
             xp=self.xp;u,=self._arrays(x)
             if u.ndim!=1:raise ValueError('vector required')
             if not u.size:return 0.0
-            if self.backend=='cpu':r=self._fn(u,'nrm2')(u.size,self._ptr(u))
-            else:
-                # Scale components, not complex modulus, to avoid premature overflow.
-                scale=max(float(xp.max(xp.abs(u.real))),float(xp.max(xp.abs(u.imag))))
-                r=0.0 if scale==0 else scale*float(xp.sqrt(xp.sum((u.real/scale)**2+(u.imag/scale)**2)))
+            scale=max(float(xp.max(xp.abs(u.real))),float(xp.max(xp.abs(u.imag))))
+            r=0.0 if scale==0 else scale*float(xp.sqrt(xp.sum((u.real/scale)**2+(u.imag/scale)**2)))
             import math
             if not math.isfinite(r):raise ArithmeticError('nonfinite norm')
             return r

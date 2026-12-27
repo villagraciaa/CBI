@@ -71,14 +71,7 @@ from .mzeta import multiple_zeta, multiple_polylog, epstein_zeta
 from .elliptic_complex import (elliptic_k_complex, elliptic_e_complex, elliptic_f_complex, elliptic_e_incomplete_complex,
     carlson_rf_complex, carlson_rd_complex, carlson_rj_complex)
 
-from .validation import (
-    exp_certificate,
-    log_certificate,
-    atanh_certificate,
-    validate_primary_exp,
-    validate_primary_log,
-    validate_primary_atanh,
-)
+
 
 
 from .solver_backends import SolverCapabilities, SolverBackendInfo, detect_solver_capabilities
@@ -542,8 +535,6 @@ __all__ = [
     'multiple_zeta', 'multiple_polylog', 'epstein_zeta',
     'elliptic_k_complex', 'elliptic_e_complex', 'elliptic_f_complex', 'elliptic_e_incomplete_complex',
     'carlson_rf_complex', 'carlson_rd_complex', 'carlson_rj_complex',
-    'exp_certificate', 'log_certificate', 'atanh_certificate',
-    'validate_primary_exp', 'validate_primary_log', 'validate_primary_atanh',
     'SolverCapabilities', 'SolverBackendInfo', 'detect_solver_capabilities',
     'CertifiedLinearSolution', 'CertifiedNonlinearSolution', 'recommended_precision_bits',
     'solve_linear_verified', 'solve_nonlinear_verified',
