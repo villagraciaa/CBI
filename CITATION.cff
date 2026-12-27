@@ -1,11 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite this software using the metadata below."
-title: "Certified Binary Intervals"
+message: "If you use CBI in research, please cite this software and record the exact Git commit used."
+title: "Certified Binary Intervals (CBI)"
 type: software
 authors:
   - family-names: Villagracia
     given-names: Al Rey
-    orcid: https://orcid.org/0000-0002-9598-0069
-version: 1.1.0
-license-url: https://github.com/villagraciaa/CBI/blob/main/LICENSE
-repository-code: https://github.com/villagraciaa/CBI
+    orcid: "https://orcid.org/0000-0002-9598-0069"
+version: "1.1.0"
+repository-code: "https://github.com/villagraciaa/CBI"
+url: "https://github.com/villagraciaa/CBI"
+license-url: "https://github.com/villagraciaa/CBI/blob/main/LICENSE"
+abstract: "Python software for exact arithmetic, arbitrary-precision binary interval and ball arithmetic, and validated numerical computing, with optional accelerated and distributed computational backends."
+keywords:
+  - interval arithmetic
+  - validated numerics
+  - exact arithmetic
+  - arbitrary precision
+  - scientific computing
