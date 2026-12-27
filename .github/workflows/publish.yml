@@ -38,6 +38,7 @@ jobs:
           assert p['version'] == '1.0.0', p
           assert p['name'] == 'certified-binary-intervals', p
           assert p['urls']['DOI'] == 'https://doi.org/10.5281/zenodo.25674722'
+          assert all(len(label) <= 32 for label in p['urls']), p['urls']
           assert p['license'] == 'LicenseRef-Academic-Noncommercial-1.0', p
           assert pathlib.Path('LICENSE').read_text().startswith('# Academic and Noncommercial Research License 1.0')
           for name in ('README.md', 'CITATION.cff'):
