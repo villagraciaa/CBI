@@ -23,7 +23,7 @@ jobs:
           python - <<'PY'
           import pathlib, tomllib
           p = tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']
-          assert p['version'] == '1.1.0', p
+          assert p['version'] == '1.0.0', p
           assert p['license'] == 'LicenseRef-Academic-Noncommercial-1.0', p
           assert pathlib.Path('LICENSE').read_text().startswith('# Academic and Noncommercial Research License 1.0')
           assert pathlib.Path('certified_intervals/__init__.py').is_file()
@@ -42,7 +42,7 @@ jobs:
           import certified_intervals
           from importlib.metadata import metadata
           m = metadata('certified-binary-intervals')
-          assert certified_intervals.__version__ == m['Version'] == '1.1.0'
+          assert certified_intervals.__version__ == m['Version'] == '1.0.0'
           assert m['License-Expression'] == 'LicenseRef-Academic-Noncommercial-1.0'
           print(certified_intervals.__file__)
           PY

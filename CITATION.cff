@@ -6,8 +6,7 @@ authors:
   - family-names: Villagracia
     given-names: Al Rey
     orcid: "https://orcid.org/0000-0002-9598-0069"
-version: "1.1.0"
-doi: "10.5281/zenodo.25673492"
+version: "1.0.0"
 repository-code: "https://github.com/villagraciaa/CBI"
 url: "https://github.com/villagraciaa/CBI"
 license-url: "https://github.com/villagraciaa/CBI/blob/main/LICENSE"
@@ -18,3 +17,11 @@ keywords:
   - exact arithmetic
   - arbitrary precision
   - scientific computing
+references:
+  - type: software
+    title: "Certified Binary Intervals (CBI), previous archived release"
+    authors:
+      - family-names: Villagracia
+        given-names: Al Rey
+    version: "1.1.0"
+    doi: "10.5281/zenodo.25673492"

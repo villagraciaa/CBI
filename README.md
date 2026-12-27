@@ -1,10 +1,10 @@
 # Certified Binary Intervals (CBI)
 
-**Version 1.1.0 | Python 3.10+ | Scientific computing and rigorous numerics**
+**Version 1.0.0 | Python 3.10+ | Scientific computing and rigorous numerics**
 
 CBI is a Python library for exact integer arithmetic, arbitrary-precision binary interval and ball arithmetic, and validated numerical computing. Its fixed-point representation supports outward-rounded enclosures, while optional accelerated kernels provide additional computational paths.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25673492.svg)](https://doi.org/10.5281/zenodo.25673492)
+Previous archived release: [Zenodo DOI 10.5281/zenodo.25673492](https://doi.org/10.5281/zenodo.25673492). This DOI is not assigned to the new core release.
 
 ## Capabilities
 
@@ -15,6 +15,12 @@ CBI is a Python library for exact integer arithmetic, arbitrary-precision binary
 - Optional NumPy/Numba acceleration, native kernels, CUDA and MPI computational backends, including experimental sparse and distributed algorithms.
 
 ## Installation
+
+Install from PyPI when published:
+
+```bash
+python -m pip install certified-binary-intervals==1.0.0
+```
 
 Install from source:
 
@@ -48,22 +54,23 @@ Precision is specified in binary bits for these APIs. Use exact integers or rati
 
 Mathematical enclosures and proof-producing algorithms are distinct from software qualification. Floating-point candidate generation alone does not establish a rigorous enclosure. Consult each API's assumptions, supported domains and result status. APIs marked DEV remain experimental; full installed-wheel and MPI/GPU/hybrid qualification is not asserted for this release.
 
-The public source distribution excludes the separate qualification campaign, test fixtures, benchmark infrastructure and private receipts. Mathematical verification routines needed by numerical algorithms remain part of the computational library.
+This core-only release excludes domain-specific physics, graph/SAT, AI and other application modules. It also excludes the separate qualification campaign, test fixtures, benchmark infrastructure and private receipts. Mathematical verification routines needed by numerical algorithms remain part of the computational library.
 
 ## Citation
 
 If you use CBI in research, please cite the software version and record the exact Git commit used.
 
-Villagracia, A. R. (2026). *Certified Binary Intervals (CBI)* (Version 1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25673492
+Villagracia, A. R. (2026). *Certified Binary Intervals (CBI)* (Version 1.0.0) [Computer software]. GitHub. https://github.com/villagraciaa/CBI
+
+The earlier archived release has DOI 10.5281/zenodo.25673492. Cite the actual version used.
 
 ```bibtex
 @software{villagracia2026cbi,
   author  = {Villagracia, Al Rey},
   title   = {Certified Binary Intervals (CBI)},
   year    = {2026},
-  version = {1.1.0},
-  doi     = {10.5281/zenodo.25673492},
-  url     = {https://doi.org/10.5281/zenodo.25673492}
+  version = {1.0.0},
+  url     = {https://github.com/villagraciaa/CBI}
 }
 ```
 
