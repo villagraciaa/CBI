@@ -12,7 +12,6 @@ from .complex import ComplexBall
 from .core import Interval
 from .fft import fft, ifft
 from .transforms import dft, idft
-from .python_fft import shared_plan
 
 
 def build_native_fft_dev(output, *, compiler='c++'):
@@ -45,6 +44,7 @@ class NativeFFTPlanDEV:
     status='DEV_NATIVE_FFT_PENDING'
     def __init__(self,shape,*,library=None,axes=None,norm='backward',max_payload_bytes=256*1024**2):
         import numpy as np
+        from .python_fft import shared_plan
         self.np=np;self.shape=tuple(_length(n) for n in shape)
         if not self.shape:raise ValueError('nonempty shape required')
         ndim=len(self.shape)
