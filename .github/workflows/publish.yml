@@ -1,5 +1,8 @@
 name: Publish to PyPI
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
   workflow_dispatch:
     inputs:
       publish:
@@ -54,7 +57,7 @@ jobs:
           path: dist/*.whl
           if-no-files-found: error
   publish:
-    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.publish || (github.event_name == 'push' && github.event.head_commit.message == 'Publish CBI core 1.0.0')) }}
     needs: build
     runs-on: ubuntu-latest
     environment: pypi
